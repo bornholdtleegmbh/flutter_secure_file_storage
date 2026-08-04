@@ -12,12 +12,8 @@ class FlutterSecureFileStorage {
   /// FlutterSecureFileStorage will use
   ///   - storage to save the key, iv & encryptionKey
   ///   - fileStorage to save, read, delete the file with the encrypted content
-  FlutterSecureFileStorage(FlutterSecureStorage storage,
-      {FileStorage? fileStorage}) {
-    fileStorageManager = SecureFileStorageManager(
-      storage,
-      fileStorage: fileStorage,
-    );
+  FlutterSecureFileStorage(FlutterSecureStorage storage, {FileStorage? fileStorage}) {
+    fileStorageManager = SecureFileStorageManager(storage, fileStorage: fileStorage);
   }
 
   /// Encrypts the given [value] with the encryption key associated with [key]
@@ -32,31 +28,21 @@ class FlutterSecureFileStorage {
   /// If the key was already in the storage, its associated value is changed.
   /// If the value is null, deletes associated value for the given [key].
   /// Supports String and Uint8List values.
-  Future<void> write<T>({
-    required String key,
-    required T? value,
-  }) async =>
+  Future<void> write<T>({required String key, required T? value}) async =>
       fileStorageManager.write<T>(key: key, value: value);
 
   /// Decrypts and returns the value for the given [key] or null if [key] is not in the storage.
   ///
   /// Supports String and Uint8List values.
-  Future<T?> read<T>({required String key}) async =>
-      fileStorageManager.read<T>(key: key);
+  Future<T?> read<T>({required String key}) async => fileStorageManager.read<T>(key: key);
 
   /// Returns true if the storage contains the given [key].
-  Future<bool> containsKey({
-    required String key,
-  }) async =>
-      fileStorageManager.containsKey(key: key);
+  Future<bool> containsKey({required String key}) async => fileStorageManager.containsKey(key: key);
 
   /// Deletes associated value for the given [key].
   ///
   /// All associated data for the given key is removed
-  Future<void> delete({
-    required String key,
-  }) async =>
-      fileStorageManager.delete(key: key);
+  Future<void> delete({required String key}) async => fileStorageManager.delete(key: key);
 
   /// Returns all keys with associated values.
   Future<Set<String>> getAllKeys() async => fileStorageManager.getAllKeys();
