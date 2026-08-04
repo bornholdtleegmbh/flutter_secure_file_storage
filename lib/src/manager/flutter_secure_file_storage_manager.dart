@@ -12,21 +12,13 @@ class SecureFileStorageManager extends FileStorageManager {
 
   late final SecureStorage _secureStorage;
 
-  SecureFileStorageManager(
-    FlutterSecureStorage storage, {
-    FileStorage? fileStorage,
-    String? keysStorageKey,
-  }) : super(
-          storage,
-          fileStorage: fileStorage,
-          keysStorageKey: keysStorageKey ?? _keysStorageKeyDefault,
-        ) {
+  SecureFileStorageManager(FlutterSecureStorage storage, {FileStorage? fileStorage, String? keysStorageKey})
+    : super(storage, fileStorage: fileStorage, keysStorageKey: keysStorageKey ?? _keysStorageKeyDefault) {
     _secureStorage = SecureStorage(storage);
   }
 
   @override
-  Future<void> performWrite(
-      {required String key, required Uint8List value}) async {
+  Future<void> performWrite({required String key, required Uint8List value}) async {
     final encryptionKey = await _secureStorage.getOrGenerateKey(key);
     final encrypted = await EncryptionUtil.encrypt(encryptionKey, value);
     if (encrypted == null) return delete(key: key);

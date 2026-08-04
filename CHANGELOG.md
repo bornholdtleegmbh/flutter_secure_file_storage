@@ -1,3 +1,10 @@
+## Unreleased
+### Updated
+* Android `compileSdk` to 36 and the example app to AGP 9.1.1/Gradle 9.3.1.
+* Android plugin to support both legacy KGP on AGP 8 and Built-in Kotlin on AGP 9.
+* Minimum supported SDK versions to Flutter 3.41, Dart 3.8, and iOS 13.
+* iOS plugin to support both Swift Package Manager and CocoaPods.
+
 ## 1.2.0
 ### Updated
 * Android Gradle plugin version 8.8.0
